@@ -1,0 +1,26 @@
+FROM python:3.12-slim AS base
+
+WORKDIR /app
+
+# libpq is needed by psycopg2-binary at runtime
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends libpq5 curl \
+ && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir \
+    "kafka-python-ng>=2.2.3" \
+    "psycopg2-binary==2.9.9" \
+    "pydantic-settings>=2.0.0" \
+    "python-dotenv==1.0.0"
+
+COPY config.py heartbeat_consumer.py ./
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
+
+EXPOSE 8080
+
+HEALTHCHECK --interval=15s --timeout=5s --start-period=40s --retries=3 \
+    CMD curl -fs http://localhost:8080/health || exit 1
+
+ENTRYPOINT ["python", "-u", "heartbeat_consumer.py"]

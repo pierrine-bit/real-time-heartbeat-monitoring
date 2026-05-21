@@ -1,0 +1,16 @@
+FROM python:3.12-slim AS base
+
+WORKDIR /app
+
+# Install only what the generator needs at runtime
+RUN pip install --no-cache-dir \
+    "kafka-python-ng>=2.2.3" \
+    "pydantic-settings>=2.0.0" \
+    "python-dotenv==1.0.0"
+
+COPY config.py customer_heartbeat_generator.py ./
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
+
+ENTRYPOINT ["python", "-u", "customer_heartbeat_generator.py"]

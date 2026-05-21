@@ -1,0 +1,54 @@
+apiVersion: 1
+
+groups:
+  - orgId: 1
+    name: Heartbeat Alerts
+    folder: Heartbeat
+    interval: 1m
+    rules:
+      - uid: anomaly_rate_alert
+        title: High Anomaly Rate
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 600
+              to: 0
+            datasourceUid: heartbeat_pg
+            model:
+              rawSql: >
+                SELECT
+                  ROUND(
+                    (100.0 * SUM(is_anomaly::int) / NULLIF(COUNT(*), 0))::numeric, 2
+                  ) AS anomaly_rate
+                FROM customer_heartbeats
+                WHERE event_timestamp >= NOW() - INTERVAL '1 minute'
+                  AND current_flag = TRUE
+              format: table
+          - refId: C
+            relativeTimeRange:
+              from: 600
+              to: 0
+            datasourceUid: "__expr__"
+            model:
+              type: threshold
+              conditions:
+                - evaluator:
+                    params: [5]
+                    type: gt
+                  operator:
+                    type: and
+                  query:
+                    params: [A]
+                  reducer:
+                    type: last
+              expression: A
+        noDataState: NoData
+        execErrState: Alerting
+        for: 1m
+        annotations:
+          summary: "Anomaly rate exceeded 5%"
+          description: "More than 5% of heartbeat readings in the last minute are anomalous (bradycardia or tachycardia). Immediate review recommended."
+        labels:
+          severity: warning
+        isPaused: false

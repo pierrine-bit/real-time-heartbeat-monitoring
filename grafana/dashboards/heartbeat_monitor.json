@@ -1,0 +1,267 @@
+{
+  "__inputs": [],
+  "__requires": [],
+  "annotations": { "list": [] },
+  "description": "Real-Time Heartbeat Monitoring",
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "datasource": { "type": "postgres", "uid": "heartbeat_pg" },
+      "fieldConfig": {
+        "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "mode": "absolute", "steps": [{"color": "blue","value": null}] }, "unit": "short" },
+        "overrides": []
+      },
+      "gridPos": { "h": 4, "w": 4, "x": 0, "y": 0 },
+      "id": 1,
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "orientation": "auto", "textMode": "auto", "colorMode": "background", "graphMode": "none" },
+      "title": "Total Readings (1h)",
+      "type": "stat",
+      "targets": [{ "datasource": { "type": "postgres", "uid": "heartbeat_pg" }, "rawSql": "SELECT total_readings AS \"Total Readings\" FROM v_heartbeat_stats_1h", "format": "table", "refId": "A" }]
+    },
+    {
+      "datasource": { "type": "postgres", "uid": "heartbeat_pg" },
+      "fieldConfig": {
+        "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "mode": "absolute", "steps": [{"color": "green","value": null}] }, "unit": "short" },
+        "overrides": []
+      },
+      "gridPos": { "h": 4, "w": 4, "x": 4, "y": 0 },
+      "id": 2,
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "orientation": "auto", "textMode": "auto", "colorMode": "background", "graphMode": "none" },
+      "title": "Active Customers (1h)",
+      "type": "stat",
+      "targets": [{ "datasource": { "type": "postgres", "uid": "heartbeat_pg" }, "rawSql": "SELECT active_customers AS \"Active Customers\" FROM v_heartbeat_stats_1h", "format": "table", "refId": "A" }]
+    },
+    {
+      "datasource": { "type": "postgres", "uid": "heartbeat_pg" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "thresholds": { "mode": "absolute", "steps": [{"color": "green","value": null},{"color": "yellow","value": 5},{"color": "red","value": 10}] },
+          "unit": "percent", "min": 0, "max": 100
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 4, "w": 4, "x": 8, "y": 0 },
+      "id": 3,
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "orientation": "auto", "textMode": "auto", "colorMode": "background", "graphMode": "none" },
+      "title": "Anomaly Rate %",
+      "type": "stat",
+      "targets": [{ "datasource": { "type": "postgres", "uid": "heartbeat_pg" }, "rawSql": "SELECT anomaly_rate_pct AS \"Anomaly Rate %\" FROM v_heartbeat_stats_1h", "format": "table", "refId": "A" }]
+    },
+    {
+      "datasource": { "type": "postgres", "uid": "heartbeat_pg" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "thresholds": { "mode": "absolute", "steps": [{"color": "green","value": null},{"color": "yellow","value": 100},{"color": "red","value": 150}] },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 4, "w": 4, "x": 12, "y": 0 },
+      "id": 4,
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "orientation": "auto", "textMode": "auto", "colorMode": "background", "graphMode": "none" },
+      "title": "P95 BPM (1h)",
+      "type": "stat",
+      "targets": [{ "datasource": { "type": "postgres", "uid": "heartbeat_pg" }, "rawSql": "SELECT p95_bpm AS \"P95 BPM\" FROM v_heartbeat_stats_1h", "format": "table", "refId": "A" }]
+    },
+    {
+      "datasource": { "type": "postgres", "uid": "heartbeat_pg" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "thresholds": { "mode": "absolute", "steps": [{"color": "green","value": null},{"color": "yellow","value": 100},{"color": "red","value": 150}] },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 4, "w": 4, "x": 16, "y": 0 },
+      "id": 5,
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "orientation": "auto", "textMode": "auto", "colorMode": "background", "graphMode": "none" },
+      "title": "Avg BPM (1h)",
+      "type": "stat",
+      "targets": [{ "datasource": { "type": "postgres", "uid": "heartbeat_pg" }, "rawSql": "SELECT ROUND(avg_bpm::numeric, 1) AS \"Avg BPM\" FROM v_heartbeat_stats_1h", "format": "table", "refId": "A" }]
+    },
+    {
+      "datasource": { "type": "postgres", "uid": "heartbeat_pg" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "thresholds": { "mode": "absolute", "steps": [{"color": "green","value": null},{"color": "yellow","value": 50},{"color": "red","value": 100}] },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 4, "w": 4, "x": 20, "y": 0 },
+      "id": 6,
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "orientation": "auto", "textMode": "auto", "colorMode": "background", "graphMode": "none" },
+      "title": "Total Anomalies (1h)",
+      "type": "stat",
+      "targets": [{ "datasource": { "type": "postgres", "uid": "heartbeat_pg" }, "rawSql": "SELECT anomaly_count AS \"Total Anomalies\" FROM v_heartbeat_stats_1h", "format": "table", "refId": "A" }]
+    },
+    {
+      "datasource": { "type": "postgres", "uid": "heartbeat_pg" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "fixedColor": "purple", "mode": "fixed" },
+          "custom": { "lineWidth": 2, "fillOpacity": 12 },
+          "unit": "short",
+          "displayName": "Readings/min"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 6, "w": 24, "x": 0, "y": 4 },
+      "id": 13,
+      "options": { "tooltip": { "mode": "single" }, "legend": { "displayMode": "list", "placement": "bottom" } },
+      "title": "Ingestion Throughput (readings per minute)",
+      "type": "timeseries",
+      "targets": [{
+        "datasource": { "type": "postgres", "uid": "heartbeat_pg" },
+        "rawSql": "SELECT date_trunc('minute', event_timestamp) AS time, COUNT(*) AS \"Readings/min\" FROM customer_heartbeats WHERE $__timeFilter(event_timestamp) AND current_flag = TRUE GROUP BY 1 ORDER BY 1",
+        "format": "time_series",
+        "refId": "A"
+      }]
+    },
+    {
+      "datasource": { "type": "postgres", "uid": "heartbeat_pg" },
+      "fieldConfig": {
+        "defaults": { "custom": { "lineWidth": 2, "fillOpacity": 8, "spanNulls": true }, "unit": "short" },
+        "overrides": []
+      },
+      "gridPos": { "h": 9, "w": 16, "x": 0, "y": 10 },
+      "id": 7,
+      "options": { "tooltip": { "mode": "multi" }, "legend": { "displayMode": "list", "placement": "bottom" } },
+      "title": "Heart Rate per Customer (last 30 min)",
+      "type": "timeseries",
+      "targets": [{
+        "datasource": { "type": "postgres", "uid": "heartbeat_pg" },
+        "rawSql": "SELECT event_timestamp AS time, customer_id AS metric, heart_rate AS value FROM customer_heartbeats WHERE $__timeFilter(event_timestamp) AND current_flag = TRUE ORDER BY event_timestamp",
+        "format": "time_series",
+        "refId": "A"
+      }]
+    },
+    {
+      "datasource": { "type": "postgres", "uid": "heartbeat_pg" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": { "hideFrom": { "legend": false, "tooltip": false, "viz": false } },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 9, "w": 8, "x": 16, "y": 10 },
+      "id": 8,
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom" },
+        "pieType": "donut",
+        "tooltip": { "mode": "single" }
+      },
+      "title": "Activity Breakdown",
+      "type": "piechart",
+      "targets": [{
+        "datasource": { "type": "postgres", "uid": "heartbeat_pg" },
+        "rawSql": "SELECT SUM(CASE WHEN activity_label = 'bradycardic'      THEN 1 ELSE 0 END) AS \"Bradycardic\", SUM(CASE WHEN activity_label = 'resting'           THEN 1 ELSE 0 END) AS \"Resting\", SUM(CASE WHEN activity_label = 'light_activity'    THEN 1 ELSE 0 END) AS \"Light Activity\", SUM(CASE WHEN activity_label = 'moderate_activity' THEN 1 ELSE 0 END) AS \"Moderate Activity\", SUM(CASE WHEN activity_label = 'intense_activity'  THEN 1 ELSE 0 END) AS \"Intense Activity\", SUM(CASE WHEN activity_label = 'tachycardic'       THEN 1 ELSE 0 END) AS \"Tachycardic\" FROM customer_heartbeats WHERE $__timeFilter(event_timestamp) AND current_flag = TRUE",
+        "format": "table",
+        "refId": "A"
+      }]
+    },
+    {
+      "datasource": { "type": "postgres", "uid": "heartbeat_pg" },
+      "fieldConfig": {
+        "defaults": {
+          "custom": { "lineWidth": 2, "fillOpacity": 15 },
+          "color": { "fixedColor": "red", "mode": "fixed" },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 19 },
+      "id": 9,
+      "options": { "tooltip": { "mode": "single" }, "legend": { "displayMode": "list", "placement": "bottom" } },
+      "title": "Anomaly Rate Over Time",
+      "type": "timeseries",
+      "targets": [{
+        "datasource": { "type": "postgres", "uid": "heartbeat_pg" },
+        "rawSql": "SELECT date_trunc('minute', event_timestamp) AS time, ROUND(100.0 * SUM(CASE WHEN is_anomaly THEN 1 ELSE 0 END) / COUNT(*), 2) AS \"Anomaly Rate %\" FROM customer_heartbeats WHERE $__timeFilter(event_timestamp) AND current_flag = TRUE GROUP BY 1 ORDER BY 1",
+        "format": "time_series",
+        "refId": "A"
+      }]
+    },
+    {
+      "datasource": { "type": "postgres", "uid": "heartbeat_pg" },
+      "fieldConfig": {
+        "defaults": { "color": { "fixedColor": "orange", "mode": "fixed" }, "custom": { "fillOpacity": 80 }, "unit": "short" },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 19 },
+      "id": 10,
+      "options": { "barWidth": 0.6, "xTickLabelRotation": 0, "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "single" } },
+      "title": "BPM Distribution",
+      "type": "barchart",
+      "targets": [{
+        "datasource": { "type": "postgres", "uid": "heartbeat_pg" },
+        "rawSql": "SELECT CONCAT(bucket*10,'–',(bucket+1)*10) AS \"BPM Range\", COUNT(*) AS \"Count\" FROM (SELECT (heart_rate / 10) AS bucket FROM customer_heartbeats WHERE $__timeFilter(event_timestamp) AND current_flag = TRUE) sub GROUP BY bucket ORDER BY bucket",
+        "format": "table",
+        "refId": "A"
+      }]
+    },
+    {
+      "datasource": { "type": "postgres", "uid": "heartbeat_pg" },
+      "fieldConfig": {
+        "defaults": { "color": { "fixedColor": "red", "mode": "fixed" }, "custom": { "fillOpacity": 80 }, "unit": "short" },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 27 },
+      "id": 11,
+      "options": { "barWidth": 0.6, "xTickLabelRotation": -30, "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "single" } },
+      "title": "Anomalies by Customer",
+      "type": "barchart",
+      "targets": [{
+        "datasource": { "type": "postgres", "uid": "heartbeat_pg" },
+        "rawSql": "SELECT customer_id AS \"Customer\", COUNT(*) AS \"Anomalies\" FROM customer_heartbeats WHERE is_anomaly = TRUE AND $__timeFilter(event_timestamp) AND current_flag = TRUE GROUP BY customer_id ORDER BY COUNT(*) DESC",
+        "format": "table",
+        "refId": "A"
+      }]
+    },
+    {
+      "datasource": { "type": "postgres", "uid": "heartbeat_pg" },
+      "fieldConfig": {
+        "defaults": { "custom": { "align": "auto" } },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "heart_rate" },
+            "properties": [
+              { "id": "thresholds", "value": { "mode": "absolute", "steps": [{"color": "green","value": null},{"color": "yellow","value": 100},{"color": "red","value": 150}] } },
+              { "id": "custom.displayMode", "value": "color-background" }
+            ]
+          }
+        ]
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 27 },
+      "id": 12,
+      "options": { "showHeader": true, "sortBy": [{ "displayName": "event_timestamp", "desc": true }] },
+      "title": "Recent Anomalies",
+      "type": "table",
+      "targets": [{
+        "datasource": { "type": "postgres", "uid": "heartbeat_pg" },
+        "rawSql": "SELECT event_timestamp, customer_id, heart_rate, anomaly_reason FROM customer_heartbeats WHERE is_anomaly = TRUE AND $__timeFilter(event_timestamp) AND current_flag = TRUE ORDER BY event_timestamp DESC LIMIT 50",
+        "format": "table",
+        "refId": "A"
+      }]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 38,
+  "tags": ["heartbeat", "realtime"],
+  "time": { "from": "now-30m", "to": "now" },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "Heartbeat Monitor",
+  "uid": "heartbeat_monitor",
+  "version": 3
+}

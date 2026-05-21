@@ -1,0 +1,17 @@
+apiVersion: 1
+
+datasources:
+  - name: HeartbeatDB
+    type: postgres
+    uid: heartbeat_pg
+    url: postgres:5432
+    database: heartbeat_db
+    user: heartbeat_user
+    secureJsonData:
+      password: heartbeat_pass
+    jsonData:
+      sslmode: disable
+      postgresVersion: 1600
+      timescaledb: false
+    isDefault: true
+    editable: false
