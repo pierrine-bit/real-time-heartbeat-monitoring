@@ -60,7 +60,6 @@ Real-Time-Heartbeat-Monitoring/
 ├── customer_heartbeat_generator.py
 ├── heartbeat_consumer.py
 ├── config.py
-├── schema.sql
 ├── docker-compose.yml
 ├── .env
 ├── postgres/
